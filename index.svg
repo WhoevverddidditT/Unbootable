@@ -10,7 +10,7 @@
     <!-- Background SVG art -->
     <rect width="1920" height="1080" fill="black"/>
 
-    <!-- ⭐ Stable foreignObject shell -->
+    <!-- Stable foreignObject shell -->
     <foreignObject
         x="0" y="0"
         width="1920"
@@ -20,18 +20,19 @@
         <xhtml:div
             xmlns="http://www.w3.org/1999/xhtml"
             style="
-                width:100%;
-                height:100%;
+                width:1920px;
+                height:1080px;
                 margin:0;
                 padding:0;
                 overflow:hidden;
+                display:block;
             ">
 
-            <!-- ⭐ Canvas inside SVG -->
+            <!-- Canvas inside SVG -->
             <canvas id="Canvas"
                 style="
-                    width:100%;
-                    height:100%;
+                    width:1920px;
+                    height:1080px;
                     display:block;
                 ">
             </canvas>
