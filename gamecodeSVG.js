@@ -1,94 +1,31 @@
+// ------------------------------------------------------------
+// CANVAS SETUP
+// ------------------------------------------------------------
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
 
-let Jpos = { x: 0, y: 0 };
-
+// ------------------------------------------------------------
+// GLOBALS
+// ------------------------------------------------------------
+let J = {};                 // Jorge size config
+let Jpos = { x: 0, y: 0 };  // Jorge position
 let JBodyOfs, JPantsOfs, JBootsOfs, JHandLOfs, JHandROfs;
-let J = {};
+
 let E = { cave: new Image(), LC: new Image() };
-let B = {};
+let Bdef = { World1: new Image() };
 
-// ------------------------------------------------------------
-// WAIT FOR SVG foreignObject TO HAVE A REAL SIZE
-// ------------------------------------------------------------
-function waitForCanvasSize() {
-  const rect = canvas.getBoundingClientRect();
-
-  if (rect.width === 0 || rect.height === 0) {
-    requestAnimationFrame(waitForCanvasSize);
-    return;
-  }
-
-  resizeCanvas();
-  startGame();
-}
-
-requestAnimationFrame(waitForCanvasSize);
-
-// ------------------------------------------------------------
-// RESIZE CANVAS + RECALCULATE EVERYTHING
-// ------------------------------------------------------------
-function resizeCanvas() {
-  const rect = canvas.getBoundingClientRect();
-
-  canvas.width = rect.width;
-  canvas.height = rect.height;
-
-  // Offsets
-  JBodyOfs = [canvas.height / 34, canvas.height / 8];
-  JPantsOfs = [canvas.height / 34, canvas.height / 5.7];
-  JBootsOfs = [canvas.height / 34, canvas.height / 4.6];
-  JHandLOfs = [canvas.height / 7.5, canvas.height / 5.4];
-  JHandROfs = [canvas.height / 75, canvas.height / 5.4];
-
-  // Jorge sizes
-  J = {
-    Hx: canvas.height / 6.2,
-    Hy: canvas.height / 6,
-    Bodx: canvas.height / 9.4,
-    Body: canvas.height / 9.4,
-    Handx: canvas.height / 50,
-    Handy: canvas.height / 50,
-    Bx: canvas.height / 6.49,
-    By: canvas.height / 3.5,
-    Sy: canvas.height / -39,
-    Sx: canvas.height / -80,
-    speed: 7
-  };
-
-  // Environment sizes
-  E.Cx = canvas.height / 7;
-  E.Cy = canvas.height / 7;
-  E.Cpox = canvas.width / 2;
-  E.Cpoy = canvas.height / 2;
-
-  // Background scroll limits
-  B.Sx = canvas.height / -80;
-  B.Sy = canvas.height / -39;
-
-  // Keep Jorge visible
-  Jpos.x = canvas.width / 2;
-  Jpos.y = canvas.height / 2;
-}
-
-window.addEventListener("resize", () => {
-  resizeCanvas();
-});
-
-// ------------------------------------------------------------
-// IMAGE LOADING
-// ------------------------------------------------------------
 const Jdef = {
-  head: new Image(),
-  body: new Image(),
-  pants: new Image(),
-  boots: new Image(),
-  handL: new Image(),
-  handR: new Image()
+    head: new Image(),
+    body: new Image(),
+    pants: new Image(),
+    boots: new Image(),
+    handL: new Image(),
+    handR: new Image()
 };
 
-const Bdef = { World1: new Image() };
-
+// ------------------------------------------------------------
+// IMAGE SOURCES
+// ------------------------------------------------------------
 Jdef.head.src = "jorgeHead.png";
 Jdef.body.src = "jorgeBody.png";
 Jdef.pants.src = "jorgePants.png";
@@ -102,31 +39,75 @@ E.cave.src = "cave.png";
 E.LC.src = "logCabin.png";
 
 // ------------------------------------------------------------
-// DRAWING
+// RESIZE — FIXES THE BLINKING CHARACTER BUG
 // ------------------------------------------------------------
-function drawPart(img, x, y, poX, poY, Xoffset, Yoffset, ch) {
-  const rightLimit = canvas.width - ch.Bx;
-  const bottomLimit = canvas.height - ch.By;
+function resizeCanvas() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
 
-  if (poX > rightLimit) poX = rightLimit;
-  if (poX < ch.Sx) poX = ch.Sx;
-  if (poY > bottomLimit) poY = bottomLimit;
-  if (poY < ch.Sy) poY = ch.Sy;
+    // ⭐ Prevent zero-size character bug
+    if (w === 0 || h === 0) return;
 
-  poX += Xoffset;
-  poY += Yoffset;
+    canvas.width = w;
+    canvas.height = h;
 
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(img, poX, poY, x, y);
+    // Jorge sizes
+    J = {
+        Hx: h / 6.2,
+        Hy: h / 6,
+        Bodx: h / 9.4,
+        Body: h / 9.4,
+        Handx: h / 50,
+        Handy: h / 50,
+        Bx: h / 6.49,
+        By: h / 3.5,
+        Sy: h / -39,
+        Sx: h / -80,
+        speed: 7
+    };
+
+    // Offsets
+    JBodyOfs = [h / 34, h / 8];
+    JPantsOfs = [h / 34, h / 5.7];
+    JBootsOfs = [h / 34, h / 4.6];
+    JHandLOfs = [h / 7.5, h / 5.4];
+    JHandROfs = [h / 75, h / 5.4];
+
+    // Environment
+    E.Cx = h / 7;
+    E.Cy = h / 7;
+    E.Cpox = w / 2;
+    E.Cpoy = h / 2;
+
+    // Reset Jorge to center
+    Jpos.x = w / 2;
+    Jpos.y = h / 2;
 }
 
-function jorge(posX, posY) {
-  drawPart(Jdef.head, J.Hx, J.Hy, posX, posY, 0, 0, J);
-  drawPart(Jdef.body, J.Bodx, J.Body, posX, posY, JBodyOfs[0], JBodyOfs[1], J);
-  drawPart(Jdef.pants, J.Bodx, J.Body, posX, posY, JPantsOfs[0], JPantsOfs[1], J);
-  drawPart(Jdef.boots, J.Bodx, J.Body, posX, posY, JBootsOfs[0], JBootsOfs[1], J);
-  drawPart(Jdef.handL, J.Handx, J.Handy, posX, posY, JHandLOfs[0], JHandLOfs[1], J);
-  drawPart(Jdef.handR, J.Handx, J.Handy, posX, posY, JHandROfs[0], JHandROfs[1], J);
+window.addEventListener("resize", resizeCanvas);
+
+// ------------------------------------------------------------
+// DRAWING HELPERS
+// ------------------------------------------------------------
+function drawPart(img, w, h, x, y, ox, oy, ch) {
+    const rightLimit = canvas.width - ch.Bx;
+    const bottomLimit = canvas.height - ch.By;
+
+    if (x > rightLimit) x = rightLimit;
+    if (x < ch.Sx) x = ch.Sx;
+    if (y > bottomLimit) y = bottomLimit;
+    if (y < ch.Sy) y = ch.Sy;
+
+    ctx.drawImage(img, x + ox, y + oy, w, h);
+}
+
+function jorge(x, y) {
+    drawPart(Jdef.head, J.Hx, J.Hy, x, y, 0, 0, J);
+    drawPart(Jdef.body, J.Bodx, J.Body, x, y, JBodyOfs[0], JBodyOfs[1], J);
+    drawPart(Jdef.pants, J.Bodx, J.Body, x, y, JPantsOfs[0], JPantsOfs[1], J);
+    drawPart(Jdef.boots, J.Bodx, J.Body, x, y, JBootsOfs[0], JBootsOfs[1], J);
+    drawPart(Jdef.handL, J.Handx, J.Handy, x, y, JHandLOfs[0], JHandLOfs[1], J);
+    drawPart(Jdef.handR, J.Handx, J.Handy, x, y, JHandROfs[0], JHandROfs[1], J);
 }
 
 // ------------------------------------------------------------
@@ -140,45 +121,39 @@ window.addEventListener("keyup", e => keys[e.key] = false);
 // UPDATE
 // ------------------------------------------------------------
 function update() {
-  const rightLimit = canvas.width - J.Bx;
-  const bottomLimit = canvas.height - J.By;
+    const rightLimit = canvas.width - J.Bx;
+    const bottomLimit = canvas.height - J.By;
 
-  if (keys["ArrowUp"] && Jpos.y >= J.Sy) Jpos.y -= J.speed;
-  if (keys["ArrowDown"] && Jpos.y <= bottomLimit) Jpos.y += J.speed;
-  if (keys["ArrowLeft"] && Jpos.x >= J.Sx) Jpos.x -= J.speed;
-  if (keys["ArrowRight"] && Jpos.x <= rightLimit) Jpos.x += J.speed;
+    if (keys["ArrowUp"] && Jpos.y >= J.Sy) Jpos.y -= J.speed;
+    if (keys["ArrowDown"] && Jpos.y <= bottomLimit) Jpos.y += J.speed;
+    if (keys["ArrowLeft"] && Jpos.x >= J.Sx) Jpos.x -= J.speed;
+    if (keys["ArrowRight"] && Jpos.x <= rightLimit) Jpos.x += J.speed;
 }
 
 // ------------------------------------------------------------
 // GAME LOOP
 // ------------------------------------------------------------
 function gameLoop() {
-  update();
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+    update();
 
-  // FIXED: background fills full width
-  drawPart(Bdef.World1, canvas.width, canvas.height, B.x, B.y, 0, 0, B);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  drawPart(E.cave, E.Cx, E.Cy, E.Cpox, E.Cpoy, 0, 0, E);
+    // Background
+    ctx.drawImage(Bdef.World1, 0, 0, canvas.width, canvas.height);
 
-  jorge(Jpos.x, Jpos.y);
+    // Cave
+    drawPart(E.cave, E.Cx, E.Cy, E.Cpox, E.Cpoy, 0, 0, E);
 
-  requestAnimationFrame(gameLoop);
+    // Jorge
+    jorge(Jpos.x, Jpos.y);
+
+    requestAnimationFrame(gameLoop);
 }
 
 // ------------------------------------------------------------
-// START GAME ONLY WHEN CANVAS SIZE IS VALID
+// START GAME — WAIT FOR HEAD IMAGE TO LOAD
 // ------------------------------------------------------------
-function startGame() {
-  Jdef.head.onload = () => gameLoop();
-}
-
-// ------------------------------------------------------------
-// AUDIO
-// ------------------------------------------------------------
-const audio = new Audio("1234.mp3");
-audio.volume = 1.0;
-
-window.addEventListener("keydown", () => {
-  audio.play();
-});
+Jdef.head.onload = () => {
+    resizeCanvas();   // safe initialization
+    gameLoop();       // start loop
+};
