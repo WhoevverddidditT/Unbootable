@@ -20,6 +20,27 @@
       <canvas id="Canvas" width="1920" height="1080"></canvas>
 
       <script src="gamecode.js"></script>
+      <script>
+  function resizeCanvas() {
+    const canvas = document.getElementById("Canvas");
+    const rect = canvas.getBoundingClientRect();
+
+    // Match internal resolution to displayed size
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+
+    // If your game has a resize/update function, call it here:
+    if (typeof window.onCanvasResize === "function") {
+      window.onCanvasResize(canvas.width, canvas.height);
+    }
+  }
+
+  // Resize once when loaded
+  window.addEventListener("load", resizeCanvas);
+
+  // Resize whenever the window changes
+  window.addEventListener("resize", resizeCanvas);
+</script>   
     </div>
   </foreignObject>
 </svg>
