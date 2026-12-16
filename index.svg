@@ -19,7 +19,7 @@
       <!-- Intrinsic resolution (does NOT affect display size) -->
       <canvas id="Canvas" width="1920" height="1080"></canvas>
 
-      <script src="gamecode.js"></script>
+      <script src="gamecodeSVG.js"></script>
       <script>
   function resizeCanvas() {
     const canvas = document.getElementById("Canvas");
