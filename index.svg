@@ -1,35 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg
     xmlns="http://www.w3.org/2000/svg"
-    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
     width="100%"
     height="100%"
     viewBox="0 0 1920 1080"
     preserveAspectRatio="none">
 
-    <!-- Background SVG art -->
+    <!-- Background -->
     <rect width="1920" height="1080" fill="black"/>
 
-    <!-- Stable foreignObject shell -->
-    <foreignObject
-        x="0" y="0"
-        width="1920"
-        height="1080"
-        id="gameShell">
+    <!-- Stable foreignObject -->
+    <foreignObject x="0" y="0" width="1920" height="1080">
 
-        <xhtml:div
-            xmlns="http://www.w3.org/1999/xhtml"
-            style="
-                width:1920px;
-                height:1080px;
-                margin:0;
-                padding:0;
-                overflow:hidden;
-                display:block;
-            ">
+        <!-- IMPORTANT: remove XHTML namespace -->
+        <div style="
+            width:1920px;
+            height:1080px;
+            margin:0;
+            padding:0;
+            overflow:hidden;
+            display:block;
+        ">
 
-            <!-- Canvas inside SVG -->
             <canvas id="Canvas"
+                width="1920"
+                height="1080"
                 style="
                     width:1920px;
                     height:1080px;
@@ -37,10 +33,10 @@
                 ">
             </canvas>
 
-        </xhtml:div>
+        </div>
     </foreignObject>
 
-    <!-- Load your game JS -->
-    <script href="gamecodeSVG.js" type="application/ecmascript"></script>
+    <!-- ⭐ Correct script loading for SVG -->
+    <script xlink:href="gamecodeSVG.js" type="application/ecmascript"></script>
 
 </svg>
