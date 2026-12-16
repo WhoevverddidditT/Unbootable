@@ -1,0 +1,25 @@
+<svg id="mysvg"
+     width="100%" height="100%"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <div xmlns="http://www.w3.org/1999/xhtml"
+         style="width:100%; height:100%; margin:0; padding:0;">
+
+      <style>
+        #Canvas {
+          width:100%;
+          height:100%;
+          display:block;
+          margin:0;
+          padding:0;
+        }
+      </style>
+
+      <!-- Intrinsic resolution (does NOT affect display size) -->
+      <canvas id="Canvas" width="1920" height="1080"></canvas>
+
+      <script src="gamecode.js"></script>
+    </div>
+  </foreignObject>
+</svg>
