@@ -1,71 +1,47 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
 
-// Position of Jorge
 let Jpos = { x: 0, y: 0 };
 
-// Offsets
-let JBodyOfs = [0, 0];
-let JPantsOfs = [0, 0];
-let JBootsOfs = [0, 0];
-let JHandLOfs = [0, 0];
-let JHandROfs = [0, 0];
-
-// Character and environment objects
+let JBodyOfs, JPantsOfs, JBootsOfs, JHandLOfs, JHandROfs;
 let J = {};
-let E = {
-  cave: new Image(),
-  LC: new Image(),
-  Cx: 0,
-  Cy: 0,
-  Cpox: 0,
-  Cpoy: 0,
-  LCx: 64,
-  LCy: 64,
-  Bx: 64,
-  By: 64,
-  Sx: 0,
-  Sy: 0
-};
-
-let B = {
-  x: 0,
-  y: 0,
-  Bx: 0,
-  By: 0,
-  Sx: 0,
-  Sy: 0
-};
+let E = { cave: new Image(), LC: new Image() };
+let B = {};
 
 // ------------------------------------------------------------
-// SAFE RESIZE — fixes disappearing character + wrong background width
+// WAIT FOR SVG foreignObject TO HAVE A REAL SIZE
 // ------------------------------------------------------------
-function safeResize() {
+function waitForCanvasSize() {
   const rect = canvas.getBoundingClientRect();
 
-  // SVG foreignObject sometimes reports width=0 briefly
   if (rect.width === 0 || rect.height === 0) {
-    requestAnimationFrame(safeResize);
+    requestAnimationFrame(waitForCanvasSize);
     return;
   }
 
   resizeCanvas();
+  startGame();
 }
 
+requestAnimationFrame(waitForCanvasSize);
+
+// ------------------------------------------------------------
+// RESIZE CANVAS + RECALCULATE EVERYTHING
+// ------------------------------------------------------------
 function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
 
   canvas.width = rect.width;
   canvas.height = rect.height;
 
-  // Recalculate offsets
+  // Offsets
   JBodyOfs = [canvas.height / 34, canvas.height / 8];
   JPantsOfs = [canvas.height / 34, canvas.height / 5.7];
   JBootsOfs = [canvas.height / 34, canvas.height / 4.6];
   JHandLOfs = [canvas.height / 7.5, canvas.height / 5.4];
   JHandROfs = [canvas.height / 75, canvas.height / 5.4];
 
-  // Recalculate Jorge sizes
+  // Jorge sizes
   J = {
     Hx: canvas.height / 6.2,
     Hy: canvas.height / 6,
@@ -80,26 +56,27 @@ function resizeCanvas() {
     speed: 7
   };
 
-  // Recalculate environment sizes
+  // Environment sizes
   E.Cx = canvas.height / 7;
   E.Cy = canvas.height / 7;
   E.Cpox = canvas.width / 2;
   E.Cpoy = canvas.height / 2;
 
+  // Background scroll limits
   B.Sx = canvas.height / -80;
   B.Sy = canvas.height / -39;
 
-  // Prevent Jorge from disappearing after resize
+  // Keep Jorge visible
   Jpos.x = canvas.width / 2;
   Jpos.y = canvas.height / 2;
 }
 
-// Run safe resize at startup
-requestAnimationFrame(safeResize);
-window.addEventListener("resize", safeResize);
+window.addEventListener("resize", () => {
+  resizeCanvas();
+});
 
 // ------------------------------------------------------------
-// IMAGE DEFINITIONS
+// IMAGE LOADING
 // ------------------------------------------------------------
 const Jdef = {
   head: new Image(),
@@ -125,7 +102,7 @@ E.cave.src = "cave.png";
 E.LC.src = "logCabin.png";
 
 // ------------------------------------------------------------
-// DRAWING FUNCTIONS
+// DRAWING
 // ------------------------------------------------------------
 function drawPart(img, x, y, poX, poY, Xoffset, Yoffset, ch) {
   const rightLimit = canvas.width - ch.Bx;
@@ -153,15 +130,14 @@ function jorge(posX, posY) {
 }
 
 // ------------------------------------------------------------
-// INPUT HANDLING
+// INPUT
 // ------------------------------------------------------------
 const keys = {};
-
 window.addEventListener("keydown", e => keys[e.key] = true);
 window.addEventListener("keyup", e => keys[e.key] = false);
 
 // ------------------------------------------------------------
-// GAME UPDATE
+// UPDATE
 // ------------------------------------------------------------
 function update() {
   const rightLimit = canvas.width - J.Bx;
@@ -180,7 +156,7 @@ function gameLoop() {
   update();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // FIXED: background now fills entire canvas width
+  // FIXED: background fills full width
   drawPart(Bdef.World1, canvas.width, canvas.height, B.x, B.y, 0, 0, B);
 
   drawPart(E.cave, E.Cx, E.Cy, E.Cpox, E.Cpoy, 0, 0, E);
@@ -190,7 +166,12 @@ function gameLoop() {
   requestAnimationFrame(gameLoop);
 }
 
-Jdef.head.onload = () => gameLoop();
+// ------------------------------------------------------------
+// START GAME ONLY WHEN CANVAS SIZE IS VALID
+// ------------------------------------------------------------
+function startGame() {
+  Jdef.head.onload = () => gameLoop();
+}
 
 // ------------------------------------------------------------
 // AUDIO
