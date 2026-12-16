@@ -44,7 +44,7 @@ function resizeCanvas() {
   canvas.width = rect.width;
   canvas.height = rect.height;
 
-  // Recalculate offsets based on new canvas height
+  // Recalculate offsets
   JBodyOfs = [canvas.height / 34, canvas.height / 8];
   JPantsOfs = [canvas.height / 34, canvas.height / 5.7];
   JBootsOfs = [canvas.height / 34, canvas.height / 4.6];
@@ -66,6 +66,19 @@ function resizeCanvas() {
     speed: 7
   };
 
+  // Recalculate environment sizes
+  E.Cx = canvas.height / 7;
+  E.Cy = canvas.height / 7;
+  E.Cpox = canvas.width / 2;
+  E.Cpoy = canvas.height / 2;
+
+  B.Sx = canvas.height / -80;
+  B.Sy = canvas.height / -39;
+
+  // Prevent Jorge from disappearing
+  Jpos.x = canvas.width / 2;
+  Jpos.y = canvas.height / 2;
+}
   // Recalculate environment sizes
   E.Cx = canvas.height / 7;
   E.Cy = canvas.height / 7;
