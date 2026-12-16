@@ -39,15 +39,15 @@ E.cave.src = "cave.png";
 E.LC.src = "logCabin.png";
 
 // ------------------------------------------------------------
-// RESIZE — FIXES THE BLINKING CHARACTER BUG
+// LAYOUT-STABLE RESIZE SYSTEM
 // ------------------------------------------------------------
-function resizeCanvas() {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
 
-    // ⭐ Prevent zero-size character bug
-    if (w === 0 || h === 0) return;
+let resizePending = false;
+let lastGoodWidth = 0;
+let lastGoodHeight = 0;
 
+// Called ONLY when canvas is stable
+function applyResize(w, h) {
     canvas.width = w;
     canvas.height = h;
 
@@ -84,7 +84,34 @@ function resizeCanvas() {
     Jpos.y = h / 2;
 }
 
-window.addEventListener("resize", resizeCanvas);
+// Debounced resize request
+function requestResize() {
+    resizePending = true;
+}
+
+// Layout-stability loop
+function resizeLoop() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+
+    // If unstable (0 height), wait
+    if (w === 0 || h === 0) {
+        requestAnimationFrame(resizeLoop);
+        return;
+    }
+
+    // If stable and resize requested
+    if (resizePending && (w !== lastGoodWidth || h !== lastGoodHeight)) {
+        lastGoodWidth = w;
+        lastGoodHeight = h;
+        applyResize(w, h);
+        resizePending = false;
+    }
+
+    requestAnimationFrame(resizeLoop);
+}
+
+window.addEventListener("resize", requestResize);
 
 // ------------------------------------------------------------
 // DRAWING HELPERS
@@ -154,6 +181,7 @@ function gameLoop() {
 // START GAME — WAIT FOR HEAD IMAGE TO LOAD
 // ------------------------------------------------------------
 Jdef.head.onload = () => {
-    resizeCanvas();   // safe initialization
-    gameLoop();       // start loop
+    requestResize();   // safe initialization
+    resizeLoop();      // start stability loop
+    gameLoop();        // start game
 };
