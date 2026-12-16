@@ -1,46 +1,45 @@
-<svg id="mysvg"
-     width="100%" height="100%"
-     xmlns="http://www.w3.org/2000/svg">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+    width="100%"
+    height="100%"
+    viewBox="0 0 1920 1080"
+    preserveAspectRatio="none">
 
-  <foreignObject x="0" y="0" width="100%" height="100%">
-    <div xmlns="http://www.w3.org/1999/xhtml"
-         style="width:100%; height:100%; margin:0; padding:0;">
+    <!-- Background SVG art -->
+    <rect width="1920" height="1080" fill="black"/>
 
-      <style>
-        #Canvas {
-          width:100%;
-          height:100%;
-          display:block;
-          margin:0;
-          padding:0;
-        }
-      </style>
+    <!-- ⭐ Stable foreignObject shell -->
+    <foreignObject
+        x="0" y="0"
+        width="1920"
+        height="1080"
+        id="gameShell">
 
-      <!-- Intrinsic resolution (does NOT affect display size) -->
-      <canvas id="Canvas" width="1920" height="1080"></canvas>
+        <xhtml:div
+            xmlns="http://www.w3.org/1999/xhtml"
+            style="
+                width:100%;
+                height:100%;
+                margin:0;
+                padding:0;
+                overflow:hidden;
+            ">
 
-      <script src="gamecodeSVG.js"></script>
-      <script>
-  function resizeCanvas() {
-    const canvas = document.getElementById("Canvas");
-    const rect = canvas.getBoundingClientRect();
+            <!-- ⭐ Canvas inside SVG -->
+            <canvas id="Canvas"
+                style="
+                    width:100%;
+                    height:100%;
+                    display:block;
+                ">
+            </canvas>
 
-    // Match internal resolution to displayed size
-    canvas.width = rect.width;
-    canvas.height = rect.height;
+        </xhtml:div>
+    </foreignObject>
 
-    // If your game has a resize/update function, call it here:
-    if (typeof window.onCanvasResize === "function") {
-      window.onCanvasResize(canvas.width, canvas.height);
-    }
-  }
+    <!-- Load your game JS -->
+    <script href="gamecodeSVG.js" type="application/ecmascript"></script>
 
-  // Resize once when loaded
-  window.addEventListener("load", resizeCanvas);
-
-  // Resize whenever the window changes
-  window.addEventListener("resize", resizeCanvas);
-</script>   
-    </div>
-  </foreignObject>
 </svg>
