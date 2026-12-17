@@ -118,15 +118,6 @@ Bdef.World1.src = "World1.png";
 function drawPart(img, w, h, posX, posY, offX, offY) {
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(img, posX + offX, posY + offY, w, h);
-  debugText(
-  img.src,
-  "posX:", posX,
-  "posY:", posY,
-  "offX:", Xoffset,
-  "offY:", Yoffset,
-  "finalX:", posX + Xoffset,
-  "finalY:", posY + Yoffset
-);
 }
 
 function jorge(x, y) {
@@ -165,16 +156,15 @@ function update() {
 
   if (Jpos.y < J.Sy) Jpos.y = J.Sy;
   if (Jpos.y > bottomLimit) Jpos.y = bottomLimit;
-  debugTest(
-  "Jpos.x:", Jpos.x,
-  "Jpos.y:", Jpos.y,
-  "Limits:",
-  "Sx:", J.Sx,
-  "Sy:", J.Sy,
-  "Bx:", J.Bx,
-  "By:", J.By,
-  "Screen:", canvas.width, canvas.height
-);
+  debugText(
+    "Jpos.x: " + Jpos.x +
+    "  Jpos.y: " + Jpos.y +
+    "  Sx: " + J.Sx +
+    "  Sy: " + J.Sy +
+    "  Bx: " + J.Bx +
+    "  By: " + J.By +
+    "  Screen: " + canvas.width + "x" + canvas.height
+  );
 }
 
 // ------------------------------------------------------------
@@ -189,6 +179,15 @@ function gameLoop() {
   jorge(Jpos.x, Jpos.y);
 
   requestAnimationFrame(gameLoop);
+  debugText(
+      "Jpos.x: " + Jpos.x +
+      "  Jpos.y: " + Jpos.y +
+      "  Sx: " + J.Sx +
+      "  Sy: " + J.Sy +
+      "  Bx: " + J.Bx +
+      "  By: " + J.By +
+      "  Screen: " + canvas.width + "x" + canvas.height
+  );
 }
 
 // ------------------------------------------------------------
