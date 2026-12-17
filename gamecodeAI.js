@@ -151,6 +151,16 @@ function update() {
 
   if (Jpos.y < J.Sy) Jpos.y = J.Sy;
   if (Jpos.y > bottomLimit) Jpos.y = bottomLimit;
+  console.log(
+  "Jpos.x:", Jpos.x,
+  "Jpos.y:", Jpos.y,
+  "Limits:",
+  "Sx:", J.Sx,
+  "Sy:", J.Sy,
+  "Bx:", J.Bx,
+  "By:", J.By,
+  "Screen:", canvas.width, canvas.height
+);
 }
 
 // ------------------------------------------------------------
