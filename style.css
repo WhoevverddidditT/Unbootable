@@ -9,17 +9,14 @@ overflow:hidden;
 body{
 height:100%;
 width:100%;
+margin:0;
 }
 
-#canvas{
+#Canvas{
 height:100%;
 width:100%;
 display:block;
 border:5;
-}
-html, body {
-  height: 100%;
-  margin: 0;
 }
 
 #Canvas {
