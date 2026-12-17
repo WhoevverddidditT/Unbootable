@@ -10,6 +10,11 @@ function resizeCanvas() {
   recalcSizes();
 }
 
+function debugText(text, x = 20, y = 40) {
+    ctx.fillStyle = "white";
+    ctx.font = "20px monospace";
+    ctx.fillText(text, x, y);
+}
 // ------------------------------------------------------------
 // Character + world definitions
 // ------------------------------------------------------------
@@ -113,7 +118,7 @@ Bdef.World1.src = "World1.png";
 function drawPart(img, w, h, posX, posY, offX, offY) {
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(img, posX + offX, posY + offY, w, h);
-  console.log(
+  debugText(
   img.src,
   "posX:", posX,
   "posY:", posY,
@@ -160,7 +165,7 @@ function update() {
 
   if (Jpos.y < J.Sy) Jpos.y = J.Sy;
   if (Jpos.y > bottomLimit) Jpos.y = bottomLimit;
-  console.log(
+  debugTest(
   "Jpos.x:", Jpos.x,
   "Jpos.y:", Jpos.y,
   "Limits:",
