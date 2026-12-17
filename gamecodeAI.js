@@ -28,16 +28,6 @@ let J = {
   speed: 0
 };
 
-let E = {
-  cave: new Image(),
-  Cx: 0, Cy: 0,
-  Cpox: 0, Cpoy: 0,
-  LC: new Image(),
-  LCx: 64, LCy: 64,
-  Bx: 64, By: 64,
-  Sx: 0, Sy: 0
-};
-
 let B = {
   x: 0, y: 0,
   Bx: 0, By: 0,
@@ -51,6 +41,7 @@ let Jpos = { x: 0, y: 0 };
 // ------------------------------------------------------------
 function recalcSizes() {
   const h = canvas.height;
+  const w = canvas.width;
 
   // Offsets
   JBodyOfs[0] = h / 34;
@@ -76,17 +67,18 @@ function recalcSizes() {
   J.Handx = h / 50;
   J.Handy = h / 50;
 
-  // Movement limits
-  J.Bx = h / 6.49;
-  J.By = h / 3.5;
-  J.Sx = h / -80;
-  J.Sy = h / -39;
+  // Movement limits (correct for computers)
+  J.Bx = w / 6.49;     // X uses width
+  J.By = h / 3.5;      // Y uses height
+
+  J.Sx = w / -80;      // X uses width
+  J.Sy = h / -39;      // Y uses height
 
   // Background limits
-  B.Sx = h / -80;
+  B.Sx = w / -80;
   B.Sy = h / -39;
 
-  // Movement speed scales with screen size
+  // Movement speed
   J.speed = h / 120;
 }
 
@@ -114,31 +106,22 @@ Jdef.handL.src = "jorgeHand_L.png";
 Jdef.handR.src = "jorgeHand_R.png";
 
 Bdef.World1.src = "World1.png";
-E.cave.src = "cave.png";
-E.LC.src = "logCabin.png";
 
 // ------------------------------------------------------------
-// Drawing
+// Drawing (NO CLAMPING HERE ANYMORE)
 // ------------------------------------------------------------
-function drawPart(img, w, h, posX, posY, offX, offY, ch) {
-  const rightLimit = canvas.width - ch.Bx;
-  const bottomLimit = canvas.height - ch.By;
-
-  // Clamp
-  posX = Math.max(ch.Sx, Math.min(posX, rightLimit));
-  posY = Math.max(ch.Sy, Math.min(posY, bottomLimit));
-
+function drawPart(img, w, h, posX, posY, offX, offY) {
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(img, posX + offX, posY + offY, w, h);
 }
 
 function jorge(x, y) {
-  drawPart(Jdef.head, J.Hx, J.Hy, x, y, 0, 0, J);
-  drawPart(Jdef.body, J.Bodx, J.Body, x, y, JBodyOfs[0], JBodyOfs[1], J);
-  drawPart(Jdef.pants, J.Bodx, J.Body, x, y, JPantsOfs[0], JPantsOfs[1], J);
-  drawPart(Jdef.boots, J.Bodx, J.Body, x, y, JBootsOfs[0], JBootsOfs[1], J);
-  drawPart(Jdef.handL, J.Handx, J.Handy, x, y, JHandLOfs[0], JHandLOfs[1], J);
-  drawPart(Jdef.handR, J.Handx, J.Handy, x, y, JHandROfs[0], JHandROfs[1], J);
+  drawPart(Jdef.head, J.Hx, J.Hy, x, y, 0, 0);
+  drawPart(Jdef.body, J.Bodx, J.Body, x, y, JBodyOfs[0], JBodyOfs[1]);
+  drawPart(Jdef.pants, J.Bodx, J.Body, x, y, JPantsOfs[0], JPantsOfs[1]);
+  drawPart(Jdef.boots, J.Bodx, J.Body, x, y, JBootsOfs[0], JBootsOfs[1]);
+  drawPart(Jdef.handL, J.Handx, J.Handy, x, y, JHandLOfs[0], JHandLOfs[1]);
+  drawPart(Jdef.handR, J.Handx, J.Handy, x, y, JHandROfs[0], JHandROfs[1]);
 }
 
 // ------------------------------------------------------------
@@ -150,16 +133,24 @@ window.addEventListener("keydown", e => keys[e.key] = true);
 window.addEventListener("keyup", e => keys[e.key] = false);
 
 // ------------------------------------------------------------
-// Update
+// Update (CLAMP ONLY THE HEAD)
 // ------------------------------------------------------------
 function update() {
   const rightLimit = canvas.width - J.Bx;
   const bottomLimit = canvas.height - J.By;
 
-  if (keys["ArrowUp"] && Jpos.y >= J.Sy) Jpos.y -= J.speed;
-  if (keys["ArrowDown"] && Jpos.y <= bottomLimit) Jpos.y += J.speed;
-  if (keys["ArrowLeft"] && Jpos.x >= J.Sx) Jpos.x -= J.speed;
-  if (keys["ArrowRight"] && Jpos.x <= rightLimit) Jpos.x += J.speed;
+  // Movement
+  if (keys["ArrowUp"]) Jpos.y -= J.speed;
+  if (keys["ArrowDown"]) Jpos.y += J.speed;
+  if (keys["ArrowLeft"]) Jpos.x -= J.speed;
+  if (keys["ArrowRight"]) Jpos.x += J.speed;
+
+  // Clamp head ONLY
+  if (Jpos.x < J.Sx) Jpos.x = J.Sx;
+  if (Jpos.x > rightLimit) Jpos.x = rightLimit;
+
+  if (Jpos.y < J.Sy) Jpos.y = J.Sy;
+  if (Jpos.y > bottomLimit) Jpos.y = bottomLimit;
 }
 
 // ------------------------------------------------------------
@@ -169,8 +160,7 @@ function gameLoop() {
   update();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  drawPart(Bdef.World1, canvas.height * 2, canvas.height * 2, B.x, B.y, 0, 0, B);
-  drawPart(E.cave, E.Cx, E.Cy, E.Cpox, E.Cpoy, 0, 0, E);
+  drawPart(Bdef.World1, canvas.height * 2, canvas.height * 2, B.x, B.y, 0, 0);
 
   jorge(Jpos.x, Jpos.y);
 
