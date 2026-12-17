@@ -33,8 +33,8 @@ let Jpos={x:0,y:0};
 function resizeCanvas() {
   const parent = canvas.parentElement;
   const rect = parent.getBoundingClientRect();
-  canvas.width = window.width;
-  canvas.height = window.height;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
 }
 
 //this sizes the canvas to the window size
