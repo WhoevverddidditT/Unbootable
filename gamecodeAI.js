@@ -113,6 +113,15 @@ Bdef.World1.src = "World1.png";
 function drawPart(img, w, h, posX, posY, offX, offY) {
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(img, posX + offX, posY + offY, w, h);
+  console.log(
+  img.src,
+  "posX:", posX,
+  "posY:", posY,
+  "offX:", Xoffset,
+  "offY:", Yoffset,
+  "finalX:", posX + Xoffset,
+  "finalY:", posY + Yoffset
+);
 }
 
 function jorge(x, y) {
