@@ -177,8 +177,6 @@ function gameLoop() {
   drawPart(Bdef.World1, canvas.height * 2, canvas.height * 2, B.x, B.y, 0, 0);
 
   jorge(Jpos.x, Jpos.y);
-
-  requestAnimationFrame(gameLoop);
   debugText(
       "Jpos.x: " + Jpos.x +
       "  Jpos.y: " + Jpos.y +
@@ -188,6 +186,7 @@ function gameLoop() {
       "  By: " + J.By +
       "  Screen: " + canvas.width + "x" + canvas.height
   );
+  requestAnimationFrame(gameLoop);
 }
 
 // ------------------------------------------------------------
