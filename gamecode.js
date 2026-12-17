@@ -34,7 +34,7 @@ function resizeCanvas() {
   const parent = canvas.parentElement;
   const rect = parent.getBoundingClientRect();
   canvas.width = rect.width;
-  canvas.height = rect.height;
+  //canvas.height = rect.height;
 }
 
 //this sizes the canvas to the window size
