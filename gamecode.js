@@ -148,20 +148,19 @@ function update() {
     const rightLimit = canvas.width - J.Bx;
     const bottomLimit = canvas.height - J.By;
 
-    if (keys["ArrowUp"]){
+    if (keys["ArrowUp"] && Jpos.y >= J.Sy){
         Jpos.y -= J.speed;
     }
-    if (keys["ArrowDown"]){
+    if (keys["ArrowDown"] && Jpos.y <= bottomLimit){
         Jpos.y += J.speed;
     }
-    if (keys["ArrowLeft"]){
+    if (keys["ArrowLeft"] && Jpos.x >= J.Sx){
         Jpos.x -= J.speed;
     }
-    if (keys["ArrowRight"]){
+    if (keys["ArrowRight"] && Jpos.x <= rightLimit){
         Jpos.x += J.speed;
     }
 }
-
 //this one takes the data from the key pressed and makes Jorge move according to J.speed.
 
 
