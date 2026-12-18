@@ -46,7 +46,6 @@ const Jdef = {
 };
 const Bdef={World1: new Image()};
 function Jinit(){
-  resizeCanvas();
   JBodyOfs=[canvas.height/34,canvas.height/8];
   JPantsOfs=[canvas.height/34,canvas.height/5.7];
   JBootsOfs=[canvas.height/34,canvas.height/4.6];
@@ -181,6 +180,7 @@ function gameLoop() {
 
 
 Jdef.head.onload = () => {
+  resizeCanvas();
   Jinit();
   Binit();
   Einit();
