@@ -44,6 +44,14 @@ const Jdef = {
   handL: new Image(),
   handR: new Image(),
 };
+Jdef.head.src = "jorgeHead.png";
+Jdef.body.src = "jorgeBody.png";
+Jdef.pants.src = "jorgePants.png";
+Jdef.boots.src = "jorgeBoots.png";
+Jdef.handL.src = "jorgeHand_L.png";
+Jdef.handR.src = "jorgeHand_R.png";
+Bdef.World1.src = "World1.png";
+
 const Bdef={World1: new Image()};
 function Jinit(){
   resizeCanvas();
@@ -53,13 +61,6 @@ function Jinit(){
   JHandLOfs=[canvas.height/7.5,canvas.height/5.4];
   JHandROfs=[canvas.height/75,canvas.height/5.4];
   J={Hx:canvas.height/6,Hy:canvas.height/6,Bodx:canvas.height/9.4,Body:canvas.height/9.4,Handx:canvas.height/50, Handy:canvas.height/50, Bx:canvas.height/6.49, By:canvas.height/3.5, Sy:canvas.height/-39, Sx:canvas.height/-80, speed:canvas.height/100};
-  Jdef.head.src = "jorgeHead.png";
-  Jdef.body.src = "jorgeBody.png";
-  Jdef.pants.src = "jorgePants.png";
-  Jdef.boots.src = "jorgeBoots.png";
-  Jdef.handL.src = "jorgeHand_L.png";
-  Jdef.handR.src = "jorgeHand_R.png";
-  Bdef.World1.src = "World1.png";
 }  
 function Einit(){
   resizeCanvas();
