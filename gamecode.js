@@ -43,20 +43,6 @@ Bdef.World1.onload = checkLoaded();
 
 
 
-
-function resizeCanvas() {
-  const parent = canvas.parentElement;
-  const rect = parent.getBoundingClientRect();
-  canvas.width = rect.width;
-  canvas.height = rect.height;
-}
-
-//this sizes the canvas to the window size
-
-
-
-
-
 const Jdef = {
   head: new Image(),
   body: new Image(),
