@@ -17,8 +17,8 @@ const total = 7; // number of images
 function resizeCanvas() {
   const parent = canvas.parentElement;
   const rect = parent.getBoundingClientRect();
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  canvas.width = rect.width;
+  canvas.height = rect.height;
 }
 function checkLoaded() {
     loaded++;
