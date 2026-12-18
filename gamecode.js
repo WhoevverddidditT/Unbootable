@@ -181,7 +181,9 @@ function gameLoop() {
 
 
 Jdef.head.onload = () => {
-  Jinit();  
+  Jinit();
+  Binit();
+  Einit();
   gameLoop();
 };
 
