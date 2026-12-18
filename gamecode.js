@@ -44,6 +44,8 @@ const Jdef = {
   handL: new Image(),
   handR: new Image(),
 };
+const Bdef={World1: new Image()};
+
 Jdef.head.src = "jorgeHead.png";
 Jdef.body.src = "jorgeBody.png";
 Jdef.pants.src = "jorgePants.png";
@@ -51,8 +53,6 @@ Jdef.boots.src = "jorgeBoots.png";
 Jdef.handL.src = "jorgeHand_L.png";
 Jdef.handR.src = "jorgeHand_R.png";
 Bdef.World1.src = "World1.png";
-
-const Bdef={World1: new Image()};
 function Jinit(){
   resizeCanvas();
   JBodyOfs=[canvas.height/34,canvas.height/8];
