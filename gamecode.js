@@ -1,6 +1,5 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
-resizeCanvas();
 const JBodyOfs=[canvas.height/34,canvas.height/8];
 const JPantsOfs=[canvas.height/34,canvas.height/5.7];
 const JBootsOfs=[canvas.height/34,canvas.height/4.6];
