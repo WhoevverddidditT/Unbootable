@@ -13,7 +13,12 @@ let B={x:0,y:0,Bx:0, By:0, Sx:canvas.height/-80, Sy:canvas.height/-39};
 let Jpos={x:0,y:0};
 let loaded = 0;
 const total = 7; // number of images
-
+function resizeCanvas() {
+  const parent = canvas.parentElement;
+  const rect = parent.getBoundingClientRect();
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
 function checkLoaded() {
     loaded++;
     if (loaded === total) gameLoop();
