@@ -167,8 +167,7 @@ function update() {
 
 
 
-//gameLoop() runs update() and moves jorge, with no blinking.
-ctx.clearRect(0, 0, canvas.width, canvas.height);
+//gameLoop() runs update() and moves jorge, with no blinking
 
 Bdef.World1.onload = () => {
   Binit();
