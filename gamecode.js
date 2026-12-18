@@ -179,7 +179,6 @@ window.onload = () => {
   update();
   drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
   jorge(Jpos.x, Jpos.y);
-  requestAnimationFrame(gameLoop);
 };
 
 //this one runs gameloop when jorge's head is loaded. I've put the head as the base of the body, what everything offsets off of.
