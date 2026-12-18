@@ -44,6 +44,7 @@ const Jdef = {
   handL: new Image(),
   handR: new Image(),
 };
+const Bdef={World1: new Image()};
 function Jinit(){
   resizeCanvas();
   JBodyOfs=[canvas.height/34,canvas.height/8];
@@ -52,6 +53,13 @@ function Jinit(){
   JHandLOfs=[canvas.height/7.5,canvas.height/5.4];
   JHandROfs=[canvas.height/75,canvas.height/5.4];
   J={Hx:canvas.height/6,Hy:canvas.height/6,Bodx:canvas.height/9.4,Body:canvas.height/9.4,Handx:canvas.height/50, Handy:canvas.height/50, Bx:canvas.height/6.49, By:canvas.height/3.5, Sy:canvas.height/-39, Sx:canvas.height/-80, speed:canvas.height/100};
+  Jdef.head.src = "jorgeHead.png";
+  Jdef.body.src = "jorgeBody.png";
+  Jdef.pants.src = "jorgePants.png";
+  Jdef.boots.src = "jorgeBoots.png";
+  Jdef.handL.src = "jorgeHand_L.png";
+  Jdef.handR.src = "jorgeHand_R.png";
+  Bdef.World1.src = "World1.png";
 }  
 function Einit(){
   E={cave:new Image(), Cx:canvas.height/7,Cy:canvas.height/7,Cpox:canvas.width/2, Cpoy:canvas.height/2, LC:new Image(), LCx:64,LCy:64, Bx:64, By:64, Sx:canvas.height/-80, Sy:canvas.height/-39};
@@ -61,23 +69,9 @@ function Einit(){
 function Binit(){
   B={x:0,y:0,Bx:0, By:0, Sx:canvas.height/-80, Sy:canvas.height/-39};
 }
-const Bdef={World1: new Image()}
 
 //this helps it not blink when it moves.
 // it also defines all of the parts of jorge's body as images
-
-
-
-
-
-
-Jdef.head.src = "jorgeHead.png";
-Jdef.body.src = "jorgeBody.png";
-Jdef.pants.src = "jorgePants.png";
-Jdef.boots.src = "jorgeBoots.png";
-Jdef.handL.src = "jorgeHand_L.png";
-Jdef.handR.src = "jorgeHand_R.png";
-Bdef.World1.src = "World1.png";
 
 //this sets all of the srcs
 
