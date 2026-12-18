@@ -46,6 +46,7 @@ const Jdef = {
 };
 const Bdef={World1: new Image()};
 function Jinit(){
+  resizeCanvas();
   JBodyOfs=[canvas.height/34,canvas.height/8];
   JPantsOfs=[canvas.height/34,canvas.height/5.7];
   JBootsOfs=[canvas.height/34,canvas.height/4.6];
@@ -61,11 +62,13 @@ function Jinit(){
   Bdef.World1.src = "World1.png";
 }  
 function Einit(){
+  resizeCanvas();
   E={cave:new Image(), Cx:canvas.height/7,Cy:canvas.height/7,Cpox:canvas.width/2, Cpoy:canvas.height/2, LC:new Image(), LCx:64,LCy:64, Bx:64, By:64, Sx:canvas.height/-80, Sy:canvas.height/-39};
   E.cave.src="cave.png";
   E.LC.src="logCabin.png";
 }  
 function Binit(){
+  resizeCanvas();
   B={x:0,y:0,Bx:0, By:0, Sx:canvas.height/-80, Sy:canvas.height/-39};
 }
 
@@ -180,7 +183,6 @@ function gameLoop() {
 
 
 Jdef.head.onload = () => {
-  resizeCanvas();
   Jinit();
   Binit();
   Einit();
