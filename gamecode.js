@@ -167,22 +167,20 @@ function update() {
 
 
 
-function gameLoop() {
-    update();
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    drawPart(Bdef.World1, canvas.height*3, canvas.height*3, B.x, B.y, 0, 0, B);
-    drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
-    jorge(Jpos.x, Jpos.y);
-    requestAnimationFrame(gameLoop);
-}
 //gameLoop() runs update() and moves jorge, with no blinking.
+ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-
+Bdef.World1.onload = () => {
+  Binit();
+  drawPart(Bdef.World1, canvas.height*3, canvas.height*3, B.x, B.y, 0, 0, B);
+}
 window.onload = () => {
   Jinit();
-  Binit();
   Einit();
-  gameLoop();
+  update();
+  drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
+  jorge(Jpos.x, Jpos.y);
+  requestAnimationFrame(gameLoop);
 };
 
 //this one runs gameloop when jorge's head is loaded. I've put the head as the base of the body, what everything offsets off of.
