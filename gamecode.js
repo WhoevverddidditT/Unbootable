@@ -1,6 +1,13 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
 resizeCanvas();
+const JBodyOfs=[canvas.height/34,canvas.height/8];
+const JPantsOfs=[canvas.height/34,canvas.height/5.7];
+const JBootsOfs=[canvas.height/34,canvas.height/4.6];
+const JHandLOfs=[canvas.height/7.5,canvas.height/5.4];
+const JHandROfs=[canvas.height/75,canvas.height/5.4];
+let J={Hx:canvas.height/6,Hy:canvas.height/6,Bodx:canvas.height/9.4,Body:canvas.height/9.4,Handx:canvas.height/50, Handy:canvas.height/50, Bx:canvas.height/6.49, By:canvas.height/3.5, Sy:canvas.height/-39, Sx:canvas.height/-80, speed:canvas.height/100};
+
 let E={cave:new Image(), Cx:canvas.height/7,Cy:canvas.height/7,Cpox:canvas.width/2, Cpoy:canvas.height/2, LC:new Image(), LCx:64,LCy:64, Bx:64, By:64, Sx:canvas.height/-80, Sy:canvas.height/-39};
 E.cave.src="cave.png";
 E.LC.src="logCabin.png";
@@ -46,12 +53,12 @@ const Jdef = {
   handR: new Image(),
 };
 function Jinit(){
-  const JBodyOfs=[canvas.height/34,canvas.height/8];
-  const JPantsOfs=[canvas.height/34,canvas.height/5.7];
-  const JBootsOfs=[canvas.height/34,canvas.height/4.6];
-  const JHandLOfs=[canvas.height/7.5,canvas.height/5.4];
-  const JHandROfs=[canvas.height/75,canvas.height/5.4];
-  let J={Hx:canvas.height/6,Hy:canvas.height/6,Bodx:canvas.height/9.4,Body:canvas.height/9.4,Handx:canvas.height/50, Handy:canvas.height/50, Bx:canvas.height/6.49, By:canvas.height/3.5, Sy:canvas.height/-39, Sx:canvas.height/-80, speed:canvas.height/100};
+  JBodyOfs=[canvas.height/34,canvas.height/8];
+  JPantsOfs=[canvas.height/34,canvas.height/5.7];
+  JBootsOfs=[canvas.height/34,canvas.height/4.6];
+  JHandLOfs=[canvas.height/7.5,canvas.height/5.4];
+  JHandROfs=[canvas.height/75,canvas.height/5.4];
+  J={Hx:canvas.height/6,Hy:canvas.height/6,Bodx:canvas.height/9.4,Body:canvas.height/9.4,Handx:canvas.height/50, Handy:canvas.height/50, Bx:canvas.height/6.49, By:canvas.height/3.5, Sy:canvas.height/-39, Sx:canvas.height/-80, speed:canvas.height/100};
 }  
 const Bdef={World1: new Image()}
 
