@@ -181,7 +181,7 @@ function gameLoop() {
 //gameLoop() runs update() and moves jorge, with no blinking.
 
 
-Jdef.head.onload = () => {
+window.onload = () => {
   Jinit();
   Binit();
   Einit();
