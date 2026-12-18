@@ -12,26 +12,6 @@ E.cave.src="cave.png";
 E.LC.src="logCabin.png";
 let B={x:0,y:0,Bx:0, By:0, Sx:canvas.height/-80, Sy:canvas.height/-39};
 let Jpos={x:0,y:0};
-let loaded = 0;
-const total = 7; // number of images
-function resizeCanvas() {
-  const parent = canvas.parentElement;
-  const rect = parent.getBoundingClientRect();
-  canvas.width = rect.width;
-  canvas.height = rect.height;
-}
-function checkLoaded() {
-    loaded++;
-    if (loaded === total) gameLoop();
-}
-
-Jdef.head.onload = checkLoaded();
-Jdef.body.onload = checkLoaded();
-Jdef.pants.onload = checkLoaded();
-Jdef.boots.onload = checkLoaded();
-Jdef.handL.onload = checkLoaded();
-Jdef.handR.onload = checkLoaded();
-Bdef.World1.onload = checkLoaded();
 
 //JbodyOfs=jorge body offset, or the offset from the head that the body is to load.
 
@@ -44,6 +24,20 @@ Bdef.World1.onload = checkLoaded();
 //B is background. background x, y, upper x, upper y, lower x, lower y. 
 
 //range of Jpos (Jorge Position) is from x(-10 to canvas.width) y(-16 to canvas.height), but it can go farther (but it will stop there due to some code i added) i was thinking of doing percents of the screen for moving instead of pixels, and i was thinking of making the size of everything percents too so it can be played on a phone or another device too.
+
+
+
+
+
+
+function resizeCanvas() {
+  const parent = canvas.parentElement;
+  const rect = parent.getBoundingClientRect();
+  canvas.width = rect.width;
+  canvas.height = rect.height;
+}
+
+//this sizes the canvas to the window size
 
 
 
@@ -180,6 +174,11 @@ function gameLoop() {
     requestAnimationFrame(gameLoop);
 }
 //gameLoop() runs update() and moves jorge, with no blinking.
+
+
+Jdef.head.onload = () => {
+    gameLoop();
+};
 
 //this one runs gameloop when jorge's head is loaded. I've put the head as the base of the body, what everything offsets off of.
 
