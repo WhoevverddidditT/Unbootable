@@ -12,6 +12,21 @@ E.cave.src="cave.png";
 E.LC.src="logCabin.png";
 let B={x:0,y:0,Bx:0, By:0, Sx:canvas.height/-80, Sy:canvas.height/-39};
 let Jpos={x:0,y:0};
+let loaded = 0;
+const total = 7; // number of images
+
+function checkLoaded() {
+    loaded++;
+    if (loaded === total) gameLoop();
+}
+
+Jdef.head.onload = checkLoaded();
+Jdef.body.onload = checkLoaded();
+Jdef.pants.onload = checkLoaded();
+Jdef.boots.onload = checkLoaded();
+Jdef.handL.onload = checkLoaded();
+Jdef.handR.onload = checkLoaded();
+Bdef.World1.onload = checkLoaded();
 
 //JbodyOfs=jorge body offset, or the offset from the head that the body is to load.
 
@@ -174,23 +189,6 @@ function gameLoop() {
     requestAnimationFrame(gameLoop);
 }
 //gameLoop() runs update() and moves jorge, with no blinking.
-
-
-let loaded = 0;
-const total = 7; // number of images
-
-function checkLoaded() {
-    loaded++;
-    if (loaded === total) gameLoop();
-}
-
-Jdef.head.onload = checkLoaded();
-Jdef.body.onload = checkLoaded();
-Jdef.pants.onload = checkLoaded();
-Jdef.boots.onload = checkLoaded();
-Jdef.handL.onload = checkLoaded();
-Jdef.handR.onload = checkLoaded();
-Bdef.World1.onload = checkLoaded();
 
 //this one runs gameloop when jorge's head is loaded. I've put the head as the base of the body, what everything offsets off of.
 
