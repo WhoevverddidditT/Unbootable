@@ -176,9 +176,21 @@ function gameLoop() {
 //gameLoop() runs update() and moves jorge, with no blinking.
 
 
-Jdef.head.onload = () => {
-    gameLoop();
-};
+let loaded = 0;
+const total = 7; // number of images
+
+function checkLoaded() {
+    loaded++;
+    if (loaded === total) gameLoop();
+}
+
+Jdef.head.onload = checkLoaded();
+Jdef.body.onload = checkLoaded();
+Jdef.pants.onload = checkLoaded();
+Jdef.boots.onload = checkLoaded();
+Jdef.handL.onload = checkLoaded();
+Jdef.handR.onload = checkLoaded();
+Bdef.World1.onload = checkLoaded();
 
 //this one runs gameloop when jorge's head is loaded. I've put the head as the base of the body, what everything offsets off of.
 
