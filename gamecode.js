@@ -85,10 +85,10 @@ function drawPart(img, x, y, poX, poY, Xoffset, Yoffset, ch) {
     const rightLimit = canvas.width - ch.Bx;
     const bottomLimit = canvas.height - ch.By;
 
-    if (poX > rightLimit) poX = rightLimit;
-    if (poX < ch.Sx) poX = ch.Sx;
-    if (poY > bottomLimit) poY = bottomLimit;
-    if (poY < ch.Sy) poY = ch.Sy;
+    //if (poX > rightLimit) poX = rightLimit;
+    //if (poX < ch.Sx) poX = ch.Sx;
+    //if (poY > bottomLimit) poY = bottomLimit;
+    //if (poY < ch.Sy) poY = ch.Sy;
 
     poX = Math.round(poX + Xoffset);
     poY = Math.round(poY + Yoffset);
