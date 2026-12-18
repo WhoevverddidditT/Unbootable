@@ -4,7 +4,7 @@ let JHandROfs, JHandLOfs, JBootsOfs, JPantsOfs, JBodyOfs;
 let J={};
 let E={};
 let B={};
-let Jpos={x:0,y:0};
+let Jpos={x:20,y:20};
 
 //JbodyOfs=jorge body offset, or the offset from the head that the body is to load.
 
