@@ -1,6 +1,5 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
-resizeCanvas();
 let JHandROfs, JHandLOfs, JBootsOfs, JPantsOfs, JBodyOfs;
 let J={};
 
