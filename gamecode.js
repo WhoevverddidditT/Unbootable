@@ -27,7 +27,6 @@ window.addEventListener("keyup", e => keys[e.key] = false);
 function onImgLoad() {
     imagesLoaded++;
     if (imagesLoaded === totalImages) {
-        init();
         gameLoop();
     }
 }
