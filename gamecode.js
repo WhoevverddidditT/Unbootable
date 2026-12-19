@@ -1,10 +1,17 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
-let JHandROfs, JHandLOfs, JBootsOfs, JPantsOfs, JBodyOfs;
-let J={};
-let E={};
-let B={};
-let Jpos={x:50,y:50};
+resizeCanvas();
+const JBodyOfs=[canvas.height/34,canvas.height/8];
+const JPantsOfs=[canvas.height/34,canvas.height/5.7];
+const JBootsOfs=[canvas.height/34,canvas.height/4.6];
+const JHandLOfs=[canvas.height/7.5,canvas.height/5.4];
+const JHandROfs=[canvas.height/75,canvas.height/5.4];
+let J={Hx:canvas.height/6,Hy:canvas.height/6,Bodx:canvas.height/9.4,Body:canvas.height/9.4,Handx:canvas.height/50, Handy:canvas.height/50, Bx:canvas.height/6.49, By:canvas.height/3.5, Sy:canvas.height/-39, Sx:canvas.height/-80, speed:canvas.height/100};
+let E={cave:new Image(), Cx:canvas.height/7,Cy:canvas.height/7,Cpox:canvas.width/2, Cpoy:canvas.height/2, LC:new Image(), LCx:64,LCy:64, Bx:64, By:64, Sx:canvas.height/-80, Sy:canvas.height/-39};
+E.cave.src="cave.png";
+E.LC.src="logCabin.png";
+let B={x:0,y:0,Bx:0, By:0, Sx:canvas.height/-80, Sy:canvas.height/-39};
+let Jpos={x:0,y:0};
 
 //JbodyOfs=jorge body offset, or the offset from the head that the body is to load.
 
@@ -24,8 +31,10 @@ let Jpos={x:50,y:50};
 
 
 function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  const parent = canvas.parentElement;
+  const rect = parent.getBoundingClientRect();
+  canvas.width = rect.width;
+  canvas.height = rect.height;
 }
 
 //this sizes the canvas to the window size
@@ -42,7 +51,15 @@ const Jdef = {
   handL: new Image(),
   handR: new Image(),
 };
-const Bdef={World1: new Image()};
+const Bdef={World1: new Image()}
+
+//this helps it not blink when it moves.
+// it also defines all of the parts of jorge's body as images
+
+
+
+
+
 
 Jdef.head.src = "jorgeHead.png";
 Jdef.body.src = "jorgeBody.png";
@@ -51,28 +68,6 @@ Jdef.boots.src = "jorgeBoots.png";
 Jdef.handL.src = "jorgeHand_L.png";
 Jdef.handR.src = "jorgeHand_R.png";
 Bdef.World1.src = "World1.png";
-function Jinit(){
-  resizeCanvas();
-  JBodyOfs=[canvas.height/34,canvas.height/8];
-  JPantsOfs=[canvas.height/34,canvas.height/5.7];
-  JBootsOfs=[canvas.height/34,canvas.height/4.6];
-  JHandLOfs=[canvas.height/7.5,canvas.height/5.4];
-  JHandROfs=[canvas.height/75,canvas.height/5.4];
-  J={Hx:canvas.height/6,Hy:canvas.height/6,Bodx:canvas.height/9.4,Body:canvas.height/9.4,Handx:canvas.height/50, Handy:canvas.height/50, Bx:canvas.height/6.49, By:canvas.height/3.5, Sy:canvas.height/-39, Sx:canvas.height/-80, speed:canvas.height/100};
-}  
-function Einit(){
-  resizeCanvas();
-  E={cave:new Image(), Cx:canvas.height/7,Cy:canvas.height/7,Cpox:canvas.width/2, Cpoy:canvas.height/2, LC:new Image(), LCx:64,LCy:64, Bx:64, By:64, Sx:canvas.height/-80, Sy:canvas.height/-39};
-  E.cave.src="cave.png";
-  E.LC.src="logCabin.png";
-}  
-function Binit(){
-  resizeCanvas();
-  B={x:0,y:0,Bx:0, By:0, Sx:canvas.height/-80, Sy:canvas.height/-39};
-}
-
-//this helps it not blink when it moves.
-// it also defines all of the parts of jorge's body as images
 
 //this sets all of the srcs
 
@@ -81,21 +76,23 @@ function Binit(){
 
 
 
-function drawPart(img, x, y, poX, poY, Xoffset, Yoffset, ch) {
-    const rightLimit = canvas.width - ch.Bx;
-    const bottomLimit = canvas.height - ch.By;
-
-    //if (poX > rightLimit) poX = rightLimit;
-    //if (poX < ch.Sx) poX = ch.Sx;
-    //if (poY > bottomLimit) poY = bottomLimit;
-    //if (poY < ch.Sy) poY = ch.Sy;
-
-    poX = Math.round(poX + Xoffset);
-    poY = Math.round(poY + Yoffset);
-
-    x = Math.round(x);
-    y = Math.round(y);
-
+function drawPart(img, x, y,poX,poY, Xoffset, Yoffset, ch) {
+    const rightLimit = canvas.width - (ch.Bx);
+    const bottomLimit = canvas.height - (ch.By);
+    if (poX>rightLimit){
+        poX=rightLimit;
+    }
+    if (poX<ch.Sx){
+        poX=ch.Sx;
+    }
+    if (poY>bottomLimit){
+        poY=bottomLimit;
+    }
+    if (poY<ch.Sy){
+        poY=ch.Sy;
+    }
+    poX=poX+Xoffset;
+    poY=poY+Yoffset;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(img, poX, poY, x, y);
 }
@@ -161,24 +158,26 @@ function update() {
         Jpos.x += J.speed;
     }
 }
+
 //this one takes the data from the key pressed and makes Jorge move according to J.speed.
 
 
 
 
 
-//gameLoop() runs update() and moves jorge, with no blinking
-
-Bdef.World1.onload = () => {
-  Binit();
-  drawPart(Bdef.World1, canvas.height*3, canvas.height*3, B.x, B.y, 0, 0, B);
+function gameLoop() {
+    update();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawPart(Bdef.World1, canvas.height*3, canvas.height*3, B.x, B.y, 0, 0, B);
+    drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
+    jorge(Jpos.x, Jpos.y);
+    requestAnimationFrame(gameLoop);
 }
-window.onload = () => {
-  Jinit();
-  Einit();
-  update();
-  drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
-  jorge(Jpos.x, Jpos.y);
+//gameLoop() runs update() and moves jorge, with no blinking.
+
+
+Jdef.head.onload = () => {
+    gameLoop();
 };
 
 //this one runs gameloop when jorge's head is loaded. I've put the head as the base of the body, what everything offsets off of.
