@@ -4,16 +4,14 @@ let imagesLoaded = 0;
 const totalImages = 8;
  // head, body, pants, boots, handL, handR, cave, World1
 resizeCanvas();
-const JBodyOfs=[canvas.height/34,canvas.height/8];
-const JPantsOfs=[canvas.height/34,canvas.height/5.7];
-const JBootsOfs=[canvas.height/34,canvas.height/4.6];
-const JHandLOfs=[canvas.height/7.5,canvas.height/5.4];
-const JHandROfs=[canvas.height/75,canvas.height/5.4];
-let J={Hx:canvas.height/6,Hy:canvas.height/6,Bodx:canvas.height/9.4,Body:canvas.height/9.4,Handx:canvas.height/50, Handy:canvas.height/50, Bx:canvas.height/6.49, By:canvas.height/3.5, Sy:canvas.height/-39, Sx:canvas.height/-80, speed:canvas.height/100};
-let E={cave:new Image(), Cx:canvas.height/7,Cy:canvas.height/7,Cpox:canvas.width/2, Cpoy:canvas.height/2, LC:new Image(), LCx:64,LCy:64, Bx:64, By:64, Sx:canvas.height/-80, Sy:canvas.height/-39};
-E.cave.src="cave.png";
-E.LC.src="logCabin.png";
-let B={x:0,y:0,Bx:0, By:0, Sx:canvas.height/-80, Sy:canvas.height/-39};
+let JBodyOfs;
+let JPantsOfs;
+let JBootsOfs;
+let JHandLOfs;
+let JHandROfs;
+let J={};
+let E={};
+let B={};
 let Jpos={x:0,y:0};
 
 //JbodyOfs=jorge body offset, or the offset from the head that the body is to load.
@@ -100,6 +98,7 @@ function gameLoop() {
     drawPart(Bdef.World1, canvas.height*3, canvas.height*3, B.x, B.y, 0, 0, B);
     drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
     jorge(Jpos.x, Jpos.y);
+	   init();
     loop();
 }
 function loop(){
@@ -173,6 +172,27 @@ function update() {
     if (keys["ArrowRight"] && Jpos.x <= rightLimit){
         Jpos.x += J.speed;
     }
+}
+function Binit(){
+ let B={x:0,y:0,Bx:0, By:0, Sx:canvas.height/-80, Sy:canvas.height/-39};
+}
+function Einit(){
+  let E={cave:new Image(), Cx:canvas.height/7,Cy:canvas.height/7,Cpox:canvas.width/2, Cpoy:canvas.height/2, LC:new Image(), LCx:64,LCy:64, Bx:64, By:64, Sx:canvas.height/-80, Sy:canvas.height/-39};
+  E.cave.src="cave.png";
+  E.LC.src="logCabin.png";
+}
+function Jinit(){
+  let J={Hx:canvas.height/6,Hy:canvas.height/6,Bodx:canvas.height/9.4,Body:canvas.height/9.4,Handx:canvas.height/50, Handy:canvas.height/50, Bx:canvas.height/6.49, By:canvas.height/3.5, Sy:canvas.height/-39, Sx:canvas.height/-80, speed:canvas.height/100};
+  const JBodyOfs=[canvas.height/34,canvas.height/8];
+  const JPantsOfs=[canvas.height/34,canvas.height/5.7];
+  const JBootsOfs=[canvas.height/34,canvas.height/4.6];
+  const JHandLOfs=[canvas.height/7.5,canvas.height/5.4];
+  const JHandROfs=[canvas.height/75,canvas.height/5.4];
+}
+function init(){
+  Binit();
+  Einit();
+  Jinit();
 }
 //this one takes the data from the key pressed and makes Jorge move according to J.speed.
 
