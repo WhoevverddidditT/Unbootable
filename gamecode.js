@@ -1,5 +1,8 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
+let imagesLoaded = 0;
+const totalImages = 8;
+ // head, body, pants, boots, handL, handR, cave, World1
 resizeCanvas();
 const JBodyOfs=[canvas.height/34,canvas.height/8];
 const JPantsOfs=[canvas.height/34,canvas.height/5.7];
@@ -61,10 +64,23 @@ window.addEventListener("keydown", e => {
 window.addEventListener("keyup", e => {
     keys[e.key] = false;
 });
-// this part checks if there is a key pressed and puts to a variable what key/ tells it if it is up or down.
-window.onload = () => {
+// this part checks if there is a key pressed and puts to a variable what key/ tells it if it is up or down. // head, body, pants, boots, handL, handR, cave, World1
+
+function onImgLoad() {
+  imagesLoaded++;
+  if (imagesLoaded === totalImages) {
     gameLoop();
-};
+  }
+}
+
+Jdef.head.onload = onImgLoad;
+Jdef.body.onload = onImgLoad;
+Jdef.pants.onload = onImgLoad;
+Jdef.boots.onload = onImgLoad;
+Jdef.handL.onload = onImgLoad;
+Jdef.handR.onload = onImgLoad;
+E.cave.onload = onImgLoad;
+Bdef.World1.onload = onImgLoad;
 
 //this one runs gameloop when jorge's head is loaded. I've put the head as the base of the body, what everything offsets off of.
 
