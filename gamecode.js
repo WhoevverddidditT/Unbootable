@@ -23,7 +23,7 @@ let keys = {};
 
 window.addEventListener("keydown", e => keys[e.key] = true);
 window.addEventListener("keyup", e => keys[e.key] = false);
-
+init();
 function onImgLoad() {
     imagesLoaded++;
     if (imagesLoaded === totalImages) {
@@ -154,16 +154,7 @@ function init() {
 
     Bdef = { World1: new Image() };
 
-    Jdef.head.src = "jorgeHead.png";
-    Jdef.body.src = "jorgeBody.png";
-    Jdef.pants.src = "jorgePants.png";
-    Jdef.boots.src = "jorgeBoots.png";
-    Jdef.handL.src = "jorgeHand_L.png";
-    Jdef.handR.src = "jorgeHand_R.png";
-    Bdef.World1.src = "World1.png";
-
     E.cave = new Image();
-    E.cave.src = "cave.png";
 
     Jdef.head.onload = onImgLoad;
     Jdef.body.onload = onImgLoad;
@@ -173,6 +164,15 @@ function init() {
     Jdef.handR.onload = onImgLoad;
     E.cave.onload = onImgLoad;
     Bdef.World1.onload = onImgLoad;
+
+    Jdef.head.src = "jorgeHead.png";
+    Jdef.body.src = "jorgeBody.png";
+    Jdef.pants.src = "jorgePants.png";
+    Jdef.boots.src = "jorgeBoots.png";
+    Jdef.handL.src = "jorgeHand_L.png";
+    Jdef.handR.src = "jorgeHand_R.png";
+    E.cave.src = "cave.png";
+    Bdef.World1.src = "World1.png";
 }
 
 const audio = new Audio("1234.mp3");
