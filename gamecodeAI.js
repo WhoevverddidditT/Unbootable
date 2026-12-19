@@ -100,16 +100,16 @@ let backgroundDrawn = false;
 
 function gameLoop() {
 
-    // ❗ Only clear Jorge's previous position
+    // clear ONLY Jorge's previous position
     ctx.clearRect(prevPos.x - 5, prevPos.y - 5, J.Hx + 10, J.Hy + 10);
 
-    // ❗ Draw background ONCE
+    // draw background ONCE
     if (!backgroundDrawn) {
         draw(Bdef.World1, canvas.width, canvas.height, 0, 0);
         backgroundDrawn = true;
     }
 
-    // Draw cave every frame
+    // draw cave every frame
     draw(E.cave, E.Cx, E.Cy, E.Cpox, E.Cpoy);
 
     update();
@@ -124,5 +124,9 @@ window.onload = () => {
     Jinit();
     Einit();
     Binit();
-    requestAnimationFrame(gameLoop);
+
+    // ⭐ WAIT FOR BACKGROUND IMAGE TO LOAD
+    Bdef.World1.onload = () => {
+        requestAnimationFrame(gameLoop);
+    };
 };
