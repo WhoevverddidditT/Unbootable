@@ -24,25 +24,6 @@ let Jpos={x:0,y:0};
 //B is background. background x, y, upper x, upper y, lower x, lower y. 
 
 //range of Jpos (Jorge Position) is from x(-10 to canvas.width) y(-16 to canvas.height), but it can go farther (but it will stop there due to some code i added) i was thinking of doing percents of the screen for moving instead of pixels, and i was thinking of making the size of everything percents too so it can be played on a phone or another device too.
-
-
-
-
-
-
-function resizeCanvas() {
-  const parent = canvas.parentElement;
-  const rect = parent.getBoundingClientRect();
-  canvas.width = rect.width;
-  canvas.height = rect.height;
-}
-
-//this sizes the canvas to the window size
-
-
-
-
-
 const Jdef = {
   head: new Image(),
   body: new Image(),
@@ -55,12 +36,6 @@ const Bdef={World1: new Image()}
 
 //this helps it not blink when it moves.
 // it also defines all of the parts of jorge's body as images
-
-
-
-
-
-
 Jdef.head.src = "jorgeHead.png";
 Jdef.body.src = "jorgeBody.png";
 Jdef.pants.src = "jorgePants.png";
@@ -76,6 +51,57 @@ Bdef.World1.src = "World1.png";
 
 
 
+
+const keys = {};
+
+window.addEventListener("keydown", e => {
+    keys[e.key] = true;
+});
+
+window.addEventListener("keyup", e => {
+    keys[e.key] = false;
+});
+// this part checks if there is a key pressed and puts to a variable what key/ tells it if it is up or down.
+window.onload = () => {
+    gameLoop();
+};
+
+//this one runs gameloop when jorge's head is loaded. I've put the head as the base of the body, what everything offsets off of.
+
+
+//THE RUNNING.
+//when the window loads, Gameloop() runs, which runs Update() and initializes the Loop() function.
+
+
+
+
+
+
+
+
+function gameLoop() {
+    update();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawPart(Bdef.World1, canvas.height*3, canvas.height*3, B.x, B.y, 0, 0, B);
+    drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
+    jorge(Jpos.x, Jpos.y);
+    requestAnimationFrame(loop);
+}
+function loop(){
+  update();
+  drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
+  jorge(Jpos.x, Jpos.y);
+}  
+//gameLoop() runs update() and moves jorge, with no blinking.
+
+
+function resizeCanvas() {
+  const parent = canvas.parentElement;
+  const rect = parent.getBoundingClientRect();
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+//this sizes the canvas to the window size
 function drawPart(img, x, y,poX,poY, Xoffset, Yoffset, ch) {
     const rightLimit = canvas.width - (ch.Bx);
     const bottomLimit = canvas.height - (ch.By);
@@ -99,11 +125,6 @@ function drawPart(img, x, y,poX,poY, Xoffset, Yoffset, ch) {
 
 //this part actually draws them on the canvas, with the width, height, x pos and y pos, along with a few other details. 
 
-
-
-
-
-
 function jorge(posX, posY){
     drawPart(Jdef.head, J.Hx, J.Hy, posX, posY, 0, 0, J);
     drawPart(Jdef.body, J.Bodx, J.Body, posX, posY, JBodyOfs.at(0), JBodyOfs.at(1), J);
@@ -118,27 +139,6 @@ function jorge(posX, posY){
 }
 
 // this one enacts the drawPart() for all of Jorge's body.
-
-
-
-
-
-const keys = {};
-
-window.addEventListener("keydown", e => {
-    keys[e.key] = true;
-});
-
-window.addEventListener("keyup", e => {
-    keys[e.key] = false;
-});
-
-// this part checks if there is a key pressed and puts to a variable what key/ tells it if it is up or down.
-
-
-
-
-
 
 function update() {
 
@@ -158,32 +158,7 @@ function update() {
         Jpos.x += J.speed;
     }
 }
-
 //this one takes the data from the key pressed and makes Jorge move according to J.speed.
-
-
-
-
-
-function gameLoop() {
-    update();
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    drawPart(Bdef.World1, canvas.height*3, canvas.height*3, B.x, B.y, 0, 0, B);
-    drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
-    jorge(Jpos.x, Jpos.y);
-    requestAnimationFrame(gameLoop);
-}
-//gameLoop() runs update() and moves jorge, with no blinking.
-
-
-Jdef.head.onload = () => {
-    gameLoop();
-};
-
-//this one runs gameloop when jorge's head is loaded. I've put the head as the base of the body, what everything offsets off of.
-
-
-
 
 
 const audio = new Audio("1234.mp3");
