@@ -100,12 +100,13 @@ function gameLoop() {
     drawPart(Bdef.World1, canvas.height*3, canvas.height*3, B.x, B.y, 0, 0, B);
     drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
     jorge(Jpos.x, Jpos.y);
-    requestAnimationFrame(loop);
+    loop();
 }
 function loop(){
   update();
   drawPart(E.cave, E.Cx, E.Cy, E.Cpox,E.Cpoy,0,0,E)
   jorge(Jpos.x, Jpos.y);
+  requestAnimationFrame(loop);
 }  
 //gameLoop() runs update() and moves jorge, with no blinking.
 
