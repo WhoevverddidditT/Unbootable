@@ -8,7 +8,7 @@ let Epos={};
 
 
 let loaded = 0;
-const total2load = 10;
+const total2load = 9;
 let Jdef = {
     Head:new Image(),
     Body:new Image(),
@@ -32,7 +32,7 @@ window.onload = () => {
 }
 function setup(){
     resizeCanvas();
-    Jdef.push({
+    Object.assign(Jdef,{
         BodOx:canvas.height/34,
         BodOy:canvas.height/8,PanOx:canvas.heigth/34,
         PanOy:canvas.height/5.7,
@@ -89,8 +89,7 @@ function setup(){
     Epos={x:canvas.height/2,y:canvas.height/2};
 
 }
-canvas.onload = () => {load()};
-Jdef.head.onload = () => {load()};
+Jdef.Head.onload = () => {load()};
 Jdef.Body.onload = () => {load()};
 Jdef.Pants.onload = () => {load()};
 Jdef.Boots.onload = () => {load()};
@@ -103,7 +102,7 @@ Edef.LC.onload = () => {load()};
 function load(){
     loaded++;
     console.log(loaded+" assets loaded");
-    if (loaded=total2load){
+    if (loaded==total2load){
         start();
     }
 }
@@ -122,8 +121,8 @@ function gameLoop(){
     requestAnimationFrame(gameLoop);
 }
 function resizeCanvas(){
-    canvas.width=window.width;
-    canvas.height=window.height;
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
 }
 function Jsrc(){
     Jdef.Head.src="jorgeHead.png";
@@ -154,17 +153,17 @@ function drawPart(img, x, y, poX, poY, Xoffset, Yoffset, ch) {
     ctx.drawImage(img, poX, poY, x, y);
 }
 function jorge(posX, posY) {
-    drawPart(Jdef.head, J.Hx, J.Hy, posX, posY, 0, 0, J);
-    drawPart(Jdef.body, J.Bodx, J.Body, posX, posY, Jdef.BodOx, Jdef.BodOy, J);
-    drawPart(Jdef.pants, J.Bodx, J.Body, posX, posY, Jdef.PanOx, Jdef.PanOy, J);
-    drawPart(Jdef.boots, J.Bodx, J.Body, posX, posY, Jdef.BooOx, Jdef.BooOy, J);
-    drawPart(Jdef.handL, J.Handx, J.Handy, posX, posY, Jdef.HLOx, Jdef.HLOy, J);
-    drawPart(Jdef.handR, J.Handx, J.Handy, posX, posY, Jdef.HROx, Jdef.HROy, J);
+    drawPart(Jdef.Head, J.Hx, J.Hy, posX, posY, 0, 0, J);
+    drawPart(Jdef.Body, J.Bodx, J.Body, posX, posY, Jdef.BodOx, Jdef.BodOy, J);
+    drawPart(Jdef.Pants, J.Bodx, J.Body, posX, posY, Jdef.PanOx, Jdef.PanOy, J);
+    drawPart(Jdef.Boots, J.Bodx, J.Body, posX, posY, Jdef.BooOx, Jdef.BooOy, J);
+    drawPart(Jdef.HandL, J.Handx, J.Handy, posX, posY, Jdef.HLOx, Jdef.HLOy, J);
+    drawPart(Jdef.HandR, J.Handx, J.Handy, posX, posY, Jdef.HROx, Jdef.HROy, J);
 }
 function audio(){
     let audio=new Audio("1234.mp3");
     audio.volume=1.0;
-    window.addEventListener("Keydown", () => {audio.play()});
+    window.addEventListener("keydown", () => {audio.play()});
 }
 function update() {
     const rightLimit = canvas.width - J.Bx;
