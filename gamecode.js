@@ -5,8 +5,6 @@ let Jpos={};
 let B = {};
 let E = {};
 let Epos={};
-
-
 let loaded = 0;
 const total2load = 9;
 let Jdef = {
@@ -24,6 +22,9 @@ let Edef={
     cave:new Image(),
     LC:new Image(),
 };
+Jsrc();
+Bsrc();
+Esrc();
 let keys = {};
 
 window.onload = () => {
@@ -44,7 +45,6 @@ function setup(){
         HROx:canvas.height/75,
         HROy:canvas.height/5.4
     });
-    Jsrc();
     J = {
         Hx:canvas.height/6,
         Hy:canvas.height/6,
@@ -60,10 +60,6 @@ function setup(){
     };
     Jpos={x:0,y:0};
 
-
-    
-    
-    Bsrc();
     B = {
         x:0,
         y:0,
@@ -73,10 +69,6 @@ function setup(){
         Sy:canvas.height/-39,
     };
 
-
-    
-    
-    Esrc();
     E = {
         Cx:canvas.height/6,
         Cy:canvas.height/6,
