@@ -34,7 +34,8 @@ function setup(){
     resizeCanvas();
     Object.assign(Jdef,{
         BodOx:canvas.height/34,
-        BodOy:canvas.height/8,PanOx:canvas.heigth/34,
+        BodOy:canvas.height/8,
+        PanOx:canvas.height/34,
         PanOy:canvas.height/5.7,
         BooOx:canvas.height/34,
         BooOy:canvas.height/4.6,
@@ -157,8 +158,8 @@ function jorge(posX, posY) {
     drawPart(Jdef.Body, J.Bodx, J.Body, posX, posY, Jdef.BodOx, Jdef.BodOy, J);
     drawPart(Jdef.Pants, J.Bodx, J.Body, posX, posY, Jdef.PanOx, Jdef.PanOy, J);
     drawPart(Jdef.Boots, J.Bodx, J.Body, posX, posY, Jdef.BooOx, Jdef.BooOy, J);
-    drawPart(Jdef.HandL, J.Handx, J.Handy, posX, posY, Jdef.HLOx, Jdef.HLOy, J);
-    drawPart(Jdef.HandR, J.Handx, J.Handy, posX, posY, Jdef.HROx, Jdef.HROy, J);
+    drawPart(Jdef.HandL, J.Hanx, J.Hany, posX, posY, Jdef.HLOx, Jdef.HLOy, J);
+    drawPart(Jdef.HandR, J.Hanx, J.Hany, posX, posY, Jdef.HROx, Jdef.HROy, J);
 }
 function audio(){
     let audio=new Audio("1234.mp3");
