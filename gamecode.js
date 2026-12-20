@@ -56,7 +56,7 @@ function setup(){
         By:canvas.height/3.5,
         Sx:canvas.height/-80,
         Sy:canvas.height/-39,
-        speed:canvas.height/100,
+        speed:Math.round(canvas.height/100),
     };
     Jpos={x:0,y:0};
 
@@ -140,8 +140,8 @@ function drawPart(img, x, y, poX, poY, Xoffset, Yoffset, ch) {
     if (poX < ch.Sx) {poX=ch.Sx};
     if (poY > bottomLimit) {poY=bottomLimit};
     if (poY < ch.Sy) {poY=ch.Sy};
-    poX=poX+Xoffset;
-    poY=poY+Yoffset;
+    poX=Math.round(poX+Xoffset);
+    poY=Math.round(poY+Yoffset);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(img, poX, poY, x, y);
 }
