@@ -129,7 +129,7 @@ function Bsrc(){
     Bdef.World1.src="World1.png";
 }
 function Esrc(){
-    Edef.cave.src="cave.png";
+    Edef.cave.src="Cave.png";
     Edef.LC.src="logCabin.png";
 }
 function drawPart(img, x, y, poX, poY, Xoffset, Yoffset, ch) {
