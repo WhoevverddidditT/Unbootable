@@ -1,24 +1,150 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
+let loaded = 0;
+const total2load = 10;
+let Jdef = {
+    Head:new Image(),
+    Body:new Image(),
+    Pants:new Image(),
+    Boots:new Image(),
+    HandL:new Image(),
+    HandR:new Image(),
+};
+let Bdef={
+    World1:new Image(),
+};
+let Edef={
+    cave:new Image(),
+    LC:new Image(),
+};
 
-let imagesLoaded = 0;
-const totalImages = 8;
 
-resizeCanvas();
 
-let JBodyOfs;
-let JPantsOfs;
-let JBootsOfs;
-let JHandLOfs;
-let JHandROfs;
+function setup(){
+    resizeCanvas();
+    Jdef.push({
+        BodOx:canvas.height/34,
+        BodOy:canvas.height/8,PanOx:canvas.heigth/34,
+        PanOy:canvas.height/5.7,
+        BooOx:canvas.height/34,
+        BooOy:canvas.height/4.6,
+        HLOx:canvas.height/7.5, 
+        HLOy:canvas.height/5.4,
+        HROx:canvas.height/75,
+        HROy:canvas.height/5.4
+    });
+    Jsrc();
+    let J = {
+        Hx:canvas.height/6,
+        Hy:canvas.height/6,
+        Bodx:canvas.height/9.4,
+        Body:canvas.height/9.4,
+        Hanx:canvas.height/50,
+        Hany:canvas.height/50,
+        Bx:canvas.height/6.49,
+        By:canvas.height/3.5,
+        Sx:canvas.height/-80,
+        Sy:canvas.height/-39,
+        speed:canvas.height/100,
+    };
+    let Jpos={x:0,y:0};
 
-let Jdef = {};
-let Bdef = {};
-let J = {};
-let E = {};
-let B = {};
-let Jpos = { x: 0, y: 0 };
 
+    
+    
+    Bsrc();
+    let B = {
+        x:0,
+        y:0,
+        Bx:0,
+        By:0,
+        Sx:canvas.height/-80,
+        Sy:canvas.height/-39,
+    };
+
+
+    
+    
+    Esrc();
+    let E = {
+        Cx:canvas.height/6,
+        Cy:canvas.height/6,
+        LCx:canvas.height/6,
+        LCy:canvas.height/6,
+        Bx:canvas.height/6.49,
+        By:canvas.height/3.4,
+        Sx:canvas.height/-80,
+        Sy:canvas.height/-39,
+    };
+    let Epos={x:canvas.height/2,y:canvas.height/2};
+
+}
+canvas.onload = () => {load()};
+Jdef.head.onload = () => {load()};
+Jdef.Body.onload = () => {load()};
+Jdef.Pants.onload = () => {load()};
+Jdef.Boots.onload = () => {load()};
+Jdef.HandL.onload = () => {load()};
+Jdef.HandR.onload = () => {load()};
+Bdef.World1.onload = () => {load()};
+Edef.cave.onload = () => {load()};
+Edef.LC.onload = () => {load()};
+
+function load(){
+    loaded++;
+    console.log(loaded+" assets loaded");
+    if (loaded=total2load){
+        start();
+    }
+}
+function start(){
+    setup();
+    gameLoop();
+    audio();
+}
+function gameLoop(){
+    update();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    drawPart(Bdef.World1, canvas.height*3, canvas.height*3, B.x, B.y, 0, 0, B);
+    drawPart(Edef.cave, E.Cx, E.Cy, Epos.x, Epos.y, 0, 0, E);
+    drawPart(Edef.LC, E.LCx, E.LCy, Epos.x, Epos.y, 0, 0, E);
+    jorge(Jpos.x, Jpos.y);
+    requestAnimationFrame(gameLoop);
+}
+function resizeCanvas(){
+    canvas.width=window.width;
+    canvas.height=window.height;
+}
+function Jsrc(){
+    Jdef.Head.src="jorgeHead.png";
+    Jdef.Body.src="jorgeBody.png";
+    Jdef.Pants.src="jorgePants.png";
+    Jdef.Boots.src="jorgeBoots.png";
+    Jdef.HandL.src="jorgeHand_L.png";
+    Jdef.HandR.src="jorgeHand_R.png";
+}
+function Bsrc(){
+    Bdef.World1.src="World1.png";
+}
+function Esrc(){
+    Edef.cave.src="cave.png";
+    Edef.LC.src="logCabin.png";
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
 let keys = {};
 
 window.addEventListener("keydown", e => keys[e.key] = true);
