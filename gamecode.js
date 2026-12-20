@@ -1,5 +1,12 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
+let J = {};
+let Jpos={};
+let B = {};
+let E = {};
+let Epos={};
+
+
 let loaded = 0;
 const total2load = 10;
 let Jdef = {
@@ -37,7 +44,7 @@ function setup(){
         HROy:canvas.height/5.4
     });
     Jsrc();
-    let J = {
+    J = {
         Hx:canvas.height/6,
         Hy:canvas.height/6,
         Bodx:canvas.height/9.4,
@@ -50,13 +57,13 @@ function setup(){
         Sy:canvas.height/-39,
         speed:canvas.height/100,
     };
-    let Jpos={x:0,y:0};
+    Jpos={x:0,y:0};
 
 
     
     
     Bsrc();
-    let B = {
+    B = {
         x:0,
         y:0,
         Bx:0,
@@ -69,7 +76,7 @@ function setup(){
     
     
     Esrc();
-    let E = {
+    E = {
         Cx:canvas.height/6,
         Cy:canvas.height/6,
         LCx:canvas.height/6,
@@ -79,7 +86,7 @@ function setup(){
         Sx:canvas.height/-80,
         Sy:canvas.height/-39,
     };
-    let Epos={x:canvas.height/2,y:canvas.height/2};
+    Epos={x:canvas.height/2,y:canvas.height/2};
 
 }
 canvas.onload = () => {load()};
