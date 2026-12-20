@@ -154,9 +154,9 @@ function jorge(posX, posY) {
     drawPart(Jdef.HandR, J.Hanx, J.Hany, posX, posY, Jdef.HROx, Jdef.HROy, J);
 }
 function audio(){
-    let audio=new Audio("1234.mp3");
+    let audio=new Audio("Logan.mp3");
     audio.volume=1.0;
-    window.addEventListener("keydown", () => {audio.play()});
+    window.addEventListener("keyup", () => {audio.play()});
 }
 function update() {
     const rightLimit = canvas.width - J.Bx;
