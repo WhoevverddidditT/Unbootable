@@ -136,8 +136,8 @@ function drawPart(img, x, y, poX, poY, Xoffset, Yoffset, ch) {
     if (poX < ch.Sx) {poX=ch.Sx};
     if (poY > bottomLimit) {poY=bottomLimit};
     if (poY < ch.Sy) {poY=ch.Sy};
-    poX=Math.round(poX+Xoffset);
-    poY=Math.round(poY+Yoffset);
+    poX=roughly(poX+Xoffset);
+    poY=roughly(poY+Yoffset);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(img, poX, poY, x, y);
 }
