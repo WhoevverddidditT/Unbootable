@@ -43,12 +43,12 @@ function setup(){
         HROy:canvas.height/5.4
     });
     J = {
-        Hx:canvas.height/6,
-        Hy:canvas.height/6,
-        Bodx:canvas.height/9.4,
-        Body:canvas.height/9.4,
-        Hanx:canvas.height/50,
-        Hany:canvas.height/50,
+        Hx:Math.round(canvas.height/6),
+        Hy:Math.round(canvas.height/6),
+        Bodx:Math.round(canvas.height/9.4),
+        Body:Math.round(canvas.height/9.4),
+        Hanx:Math.round(canvas.height/50),
+        Hany:Math.round(canvas.height/50),
         Bx:canvas.height/6.49,
         By:canvas.height/3.5,
         Sx:canvas.height/-80,
