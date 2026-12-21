@@ -1,7 +1,6 @@
 function ready(){
-    window.addEventListener("keydown", e => keys[e.key] = true);
-    window.addEventListener("keyup", e => keys[e.key] = false);  
-};
+    
+}
 function movement(){
     if (keys["ArrowUp"] && Jpos.y >= J.Sy) Jpos.y -= J.speed;
     if (keys["ArrowDown"] && Jpos.y <= bottomLimit) Jpos.y += J.speed;
