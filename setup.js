@@ -26,11 +26,19 @@ Jsrc();
 Bsrc();
 Esrc();
 let keys = {};
-
-window.onload = () => {
+function
     window.addEventListener("keydown", e => keys[e.key] = true);
-    window.addEventListener("keyup", e => keys[e.key] = false);
-}
+        window.addEventListener("keyup", e => keys[e.key] = false);
+    }
+    Jdef.Head.onload = () => {load()};
+    Jdef.Body.onload = () => {load()};
+    Jdef.Pants.onload = () => {load()};
+    Jdef.Boots.onload = () => {load()};
+    Jdef.HandL.onload = () => {load()};
+    Jdef.HandR.onload = () => {load()};
+    Bdef.World1.onload = () => {load()};
+    Edef.cave.onload = () => {load()};
+    Edef.LC.onload = () => {load()};
 function setup(){
     resizeCanvas();
     Object.assign(Jdef,{
