@@ -26,7 +26,7 @@ Jsrc();
 Bsrc();
 Esrc();
 let keys = {};
-function
+function ready(){
     window.addEventListener("keydown", e => keys[e.key] = true);
         window.addEventListener("keyup", e => keys[e.key] = false);
     }
@@ -39,6 +39,7 @@ function
     Bdef.World1.onload = () => {load()};
     Edef.cave.onload = () => {load()};
     Edef.LC.onload = () => {load()};
+}
 function setup(){
     resizeCanvas();
     Object.assign(Jdef,{
