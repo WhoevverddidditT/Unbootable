@@ -43,12 +43,12 @@ function setup(){
         HROy:canvas.height/5.4
     });
     J = {
-        Hx:Math.round(canvas.height/6),
-        Hy:Math.round(canvas.height/6),
-        Bodx:Math.round(canvas.height/9.4),
-        Body:Math.round(canvas.height/9.4),
-        Hanx:Math.round(canvas.height/50),
-        Hany:Math.round(canvas.height/50),
+        Hx:roughly(canvas.height/6),
+        Hy:roughly(canvas.height/6),
+        Bodx:roughly(canvas.height/9.4),
+        Body:roughly(canvas.height/9.4),
+        Hanx:roughly(canvas.height/50),
+        Hany:roughly(canvas.height/50),
         Bx:canvas.height/6.49,
         By:canvas.height/3.5,
         Sx:canvas.height/-80,
@@ -153,6 +153,11 @@ function audio(){
     let audio=new Audio("Logan.mp3");
     audio.volume=1.0;
     window.addEventListener("keyup", () => {audio.play()});
+}
+function roughly(num){
+    numtemp=Math.round(num/2);
+    num=numtemp*2;
+    return num;
 }
 function update() {
     const rightLimit = canvas.width - J.Bx;
