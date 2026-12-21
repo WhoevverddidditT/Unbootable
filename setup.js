@@ -1,7 +1,7 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
 let J = {};
-let Jpos={};
+let Jpos={x:0, y:0};
 let B = {};
 let E = {};
 let Epos={};
