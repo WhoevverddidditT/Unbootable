@@ -156,8 +156,8 @@ function audio(){
     window.addEventListener("keyup", () => {audio.play()});
 }
 function roughly(num){
-    numtemp=Math.round(num/32);
-    num=numtemp*32;
+    numtemp=Math.round(num/16);
+    num=numtemp*16;
     return num;
 }
 function update() {
