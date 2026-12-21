@@ -1,1 +1,3 @@
-ready();
+function ready(){
+  
+};
