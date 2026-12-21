@@ -26,6 +26,8 @@ Jsrc();
 Bsrc();
 Esrc();
 let keys = {};
+window.addEventListener("keydown", e => keys[e.key] = true);
+window.addEventListener("keyup", e => keys[e.key] = false);  
 Jdef.Head.onload = () => {load()};
 Jdef.Body.onload = () => {load()};
 Jdef.Pants.onload = () => {load()};
