@@ -1,5 +1,6 @@
 const canvas = document.getElementById("Canvas");
 const ctx = canvas.getContext("2d");
+let moveAllow=true;
 let J = {};
 let Jpos={x:0, y:0};
 let B = {};
@@ -136,8 +137,8 @@ function drawPart(img, x, y, poX, poY, Xoffset, Yoffset, ch) {
     if (poX < ch.Sx) {poX=ch.Sx};
     if (poY > bottomLimit) {poY=bottomLimit};
     if (poY < ch.Sy) {poY=ch.Sy};
-    poX=roughly(poX+Xoffset);
-    poY=roughly(poY+Yoffset);
+    poX=Math.round(poX+Xoffset);
+    poY=Math.round(poY+Yoffset);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(img, poX, poY, x, y);
 }
@@ -155,16 +156,17 @@ function audio(){
     window.addEventListener("keyup", () => {audio.play()});
 }
 function roughly(num){
-    numtemp=Math.round(num/2);
-    num=numtemp*2;
+    numtemp=Math.round(num/4);
+    num=numtemp*4;
     return num;
 }
 function update() {
     const rightLimit = canvas.width - J.Bx;
     const bottomLimit = canvas.height - J.By;
-
-    if (keys["ArrowUp"] && Jpos.y >= J.Sy) Jpos.y -= J.speed;
-    if (keys["ArrowDown"] && Jpos.y <= bottomLimit) Jpos.y += J.speed;
-    if (keys["ArrowLeft"] && Jpos.x >= J.Sx) Jpos.x -= J.speed;
-    if (keys["ArrowRight"] && Jpos.x <= rightLimit) Jpos.x += J.speed;
+    if (moveAllow){
+        if (keys["ArrowUp"] && Jpos.y >= J.Sy) Jpos.y -= J.speed;
+        if (keys["ArrowDown"] && Jpos.y <= bottomLimit) Jpos.y += J.speed;
+        if (keys["ArrowLeft"] && Jpos.x >= J.Sx) Jpos.x -= J.speed;
+        if (keys["ArrowRight"] && Jpos.x <= rightLimit) Jpos.x += J.speed;
+    }    
 }
