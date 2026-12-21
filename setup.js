@@ -28,16 +28,6 @@ Esrc();
 let keys = {};
 window.addEventListener("keydown", e => keys[e.key] = true);
 window.addEventListener("keyup", e => keys[e.key] = false);  
-Jdef.Head.onload = () => {load()};
-Jdef.Body.onload = () => {load()};
-Jdef.Pants.onload = () => {load()};
-Jdef.Boots.onload = () => {load()};
-Jdef.HandL.onload = () => {load()};
-Jdef.HandR.onload = () => {load()};
-Bdef.World1.onload = () => {load()};
-Edef.cave.onload = () => {load()};
-Edef.LC.onload = () => {load()};
-
 function setup(){
     resizeCanvas();
     Object.assign(Jdef,{
@@ -89,6 +79,15 @@ function setup(){
     Epos={x:canvas.height/2,y:canvas.height/2};
 
 }
+Jdef.Head.onload = () => {load()};
+Jdef.Body.onload = () => {load()};
+Jdef.Pants.onload = () => {load()};
+Jdef.Boots.onload = () => {load()};
+Jdef.HandL.onload = () => {load()};
+Jdef.HandR.onload = () => {load()};
+Bdef.World1.onload = () => {load()};
+Edef.cave.onload = () => {load()};
+Edef.LC.onload = () => {load()};
 
 function load(){
     loaded++;
@@ -98,7 +97,6 @@ function load(){
     }
 }
 function start(){
-    ready();
     setup();
     gameLoop();
     audio();
