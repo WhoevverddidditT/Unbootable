@@ -55,7 +55,6 @@ function setup(){
         Sy:canvas.height/-39,
         speed:Math.round(canvas.height/100),
     };
-    Jpos={x:0,y:0};
 
     B = {
         x:0,
